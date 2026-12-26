@@ -1,0 +1,5 @@
+{% load static i18n %}{% get_current_language as LANGUAGE_CODE %}
+<!DOCTYPE html><html lang="{{ LANGUAGE_CODE }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{% trans "2rism — Discover the most engaging places" %}{% endblock %}</title>
+<link rel="icon" href="{% static 'img/logo.svg' %}"><link rel="stylesheet" href="{% static 'css/reset.css' %}"><link rel="stylesheet" href="{% static 'css/style.css' %}"><link rel="stylesheet" href="{% static 'css/i18n.css' %}">
+</head><body>{% block content %}{% endblock %}<script src="{% static 'js/main.js' %}"></script></body></html>

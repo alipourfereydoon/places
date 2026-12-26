@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load static i18n %}
+{% block content %}
+<div class="navbar-contaier"><nav class="navbar">
+<a href="{% url 'home' %}"><img src="{% static 'img/logo.svg' %}" alt="2rism logo"></a>
+<ul class="nav-list">
+<li><a class="nav-link" href="{% url 'home' %}">{% trans "Home" %}</a></li>
+<li><a class="nav-link" href="#hotels">{% trans "Hotels &amp; Restaurant" %}</a></li>
+<li><a class="nav-link" href="#destinations">{% trans "Destinations" %}</a></li>
+<li><a class="nav-link" href="#activities">{% trans "Activities" %}</a></li>
+<li><a class="nav-link" href="#blog">{% trans "Blog" %}</a></li>
+</ul>
+<section class="nav-end">{% include "partials/language_switcher.html" %}
+<a class="profile-section" href="{% url 'home' %}"><div class="profile-info"><p>{% trans "Hello," %}</p><p class="profile-name">Ales Nesetril</p></div><img src="{% static 'img/profile.png' %}" alt=""></a>
+<button class="menu-button" type="button"><img src="{% static 'img/menu.svg' %}" alt="{% trans 'Menu' %}"></button>
+</section></nav></div>
+<header><div class="backdrop"></div>
+<nav class="mobile-navbar"><ul class="mobile-nav-list">
+<li class="link"><a class="mobile-nav-link" href="{% url 'home' %}">{% trans "Home" %}</a></li>
+<li class="link"><a class="mobile-nav-link" href="#hotels">{% trans "Hotels &amp; Restaurant" %}</a></li>
+<li class="link"><a class="mobile-nav-link" href="#destinations">{% trans "Destinations" %}</a></li>
+<li class="link"><a class="mobile-nav-link" href="#activities">{% trans "Activities" %}</a></li>
+<li class="link"><a class="mobile-nav-link" href="#blog">{% trans "Blog" %}</a></li>
+<li class="link">{% include "partials/language_switcher.html" %}</li></ul>
+<button class="dismiss-button" type="button"><img src="{% static 'img/x.svg' %}" alt=""> {% trans "Dismiss" %}</button></nav>
+<div class="container"><section class="hero"><div data-aos="fade-up" class="hero-featured">
+<h1>{% trans "Discover the most engaging places" %}</h1><button type="button">{% trans "Discover on 3D Globe" %}</button></div>
+<div class="search-box"><div class="search-item-container">
+<div class="search-item"><img src="{% static 'img/location.svg' %}" alt=""><div class="search-item-info"><p class="search-item-title">{% trans "Location" %}</p><p>{% trans "Explore nearby destinations" %}</p></div></div>
+<div class="search-item"><img src="{% static 'img/activity.svg' %}" alt=""><div class="search-item-info"><p class="search-item-title">{% trans "Activity" %}</p><p>{% trans "All Activities" %}</p></div></div>
+<div class="search-item"><img src="{% static 'img/calender.svg' %}" alt=""><div class="search-item-info"><p class="search-item-title">{% trans "When" %}</p><p>{% trans "Choose a Date" %}</p></div></div>
+<div class="search-item"><img src="{% static 'img/guest.svg' %}" alt=""><div class="search-item-info"><p class="search-item-title">{% trans "Guests" %}</p><p>{% trans "1 guest" %}</p></div></div>
+</div><button type="button"><img src="{% static 'img/search.svg' %}" alt=""></button></div></section></div></header>
+<main class="container">
+<section id="destinations"><h2>{% trans "Popular Destinations" %}</h2><div>
+{% for i in "123456" %}<article><img src="{% static 'img/popular' %}{{ i }}.webp" alt="{% trans 'Popular destination' %} {{ i }}"><h3>{% trans "Destination" %} {{ i }}</h3></article>{% endfor %}
+</div></section>
+<section id="hotels"><h2>{% trans "Hotels &amp; Restaurant" %}</h2><div>
+{% for i in "1234" %}<article><img src="{% static 'img/hotel' %}{{ i }}.webp" alt="{% trans 'Hotel' %} {{ i }}"></article>{% endfor %}
+</div></section>
+<section id="activities"><h2>{% trans "Activities" %}</h2><div>
+{% for i in "1234" %}<article><img src="{% static 'img/atcivity' %}{{ i }}.webp" alt="{% trans 'Activity' %} {{ i }}"></article>{% endfor %}
+</div></section>
+<section id="blog"><h2>{% trans "Blog" %}</h2><img src="{% static 'img/blog1.webp' %}" alt="{% trans 'Blog' %}"><img src="{% static 'img/blog2.webp' %}" alt="{% trans 'Blog' %}"></section>
+<section><h2>{% trans "About us" %}</h2><img src="{% static 'img/aboutus.webp' %}" alt="{% trans 'About us' %}"><p>{% trans "Discover the most engaging places with 2rism." %}</p></section>
+</main>
+<footer><p>{% trans "2rism" %} — {% trans "Discover the most engaging places" %}</p></footer>
+{% endblock %}

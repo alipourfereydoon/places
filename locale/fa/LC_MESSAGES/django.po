@@ -1,0 +1,80 @@
+#
+msgid ""
+msgstr ""
+"Language: fa\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Discover the most engaging places"
+msgstr "مکان‌های دیدنی را کشف کنید"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "Hotels &amp; Restaurant"
+msgstr "هتل‌ها و رستوران‌ها"
+
+msgid "Hotels & Restaurant"
+msgstr "هتل‌ها و رستوران‌ها"
+
+msgid "Destinations"
+msgstr "مقصدها"
+
+msgid "Activities"
+msgstr "فعالیت‌ها"
+
+msgid "Blog"
+msgstr "وبلاگ"
+
+msgid "Hello,"
+msgstr "سلام،"
+
+msgid "Menu"
+msgstr "منو"
+
+msgid "Dismiss"
+msgstr "بستن"
+
+msgid "Discover on 3D Globe"
+msgstr "کشف در کره سه‌بعدی"
+
+msgid "Location"
+msgstr "مکان"
+
+msgid "Explore nearby destinations"
+msgstr "مقصدهای نزدیک را ببینید"
+
+msgid "Activity"
+msgstr "فعالیت"
+
+msgid "All Activities"
+msgstr "همه فعالیت‌ها"
+
+msgid "When"
+msgstr "چه زمانی"
+
+msgid "Choose a Date"
+msgstr "تاریخ را انتخاب کنید"
+
+msgid "Guests"
+msgstr "مهمانان"
+
+msgid "1 guest"
+msgstr "۱ مهمان"
+
+msgid "Popular Destinations"
+msgstr "مقصدهای محبوب"
+
+msgid "Popular destination"
+msgstr "مقصد محبوب"
+
+msgid "Destination"
+msgstr "مقصد"
+
+msgid "Hotel"
+msgstr "هتل"
+
+msgid "About us"
+msgstr "درباره ما"
+
+msgid "2rism"
+msgstr "۲ریسم"

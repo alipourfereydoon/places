@@ -1,0 +1,80 @@
+#
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Discover the most engaging places"
+msgstr "Entdecken Sie die spannendsten Orte"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "Hotels &amp; Restaurant"
+msgstr "Hotels & Restaurant"
+
+msgid "Hotels & Restaurant"
+msgstr "Hotels & Restaurant"
+
+msgid "Destinations"
+msgstr "Reiseziele"
+
+msgid "Activities"
+msgstr "Aktivitäten"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Hello,"
+msgstr "Hallo,"
+
+msgid "Menu"
+msgstr "Menü"
+
+msgid "Dismiss"
+msgstr "Schließen"
+
+msgid "Discover on 3D Globe"
+msgstr "Auf dem 3D-Globus entdecken"
+
+msgid "Location"
+msgstr "Standort"
+
+msgid "Explore nearby destinations"
+msgstr "Nahe Ziele entdecken"
+
+msgid "Activity"
+msgstr "Aktivität"
+
+msgid "All Activities"
+msgstr "Alle Aktivitäten"
+
+msgid "When"
+msgstr "Wann"
+
+msgid "Choose a Date"
+msgstr "Datum wählen"
+
+msgid "Guests"
+msgstr "Gäste"
+
+msgid "1 guest"
+msgstr "1 Gast"
+
+msgid "Popular Destinations"
+msgstr "Beliebte Reiseziele"
+
+msgid "Popular destination"
+msgstr "Beliebtes Reiseziel"
+
+msgid "Destination"
+msgstr "Ziel"
+
+msgid "Hotel"
+msgstr "Hotel"
+
+msgid "About us"
+msgstr "Über uns"
+
+msgid "2rism"
+msgstr "2rism"
