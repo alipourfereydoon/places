@@ -5,9 +5,9 @@
 <ul class="nav-list">
 <li><a class="nav-link" href="{% url 'home' %}">{% trans "Home" %}</a></li>
 <li><a class="nav-link" href="#hotels">{% trans "Hotels &amp; Restaurant" %}</a></li>
-<li><a class="nav-link" href="#destinations">{% trans "Destinations" %}</a></li>
+<li><a class="nav-link" href="{% url 'destination_list' %}">{% trans "Destinations" %}</a></li>
 <li><a class="nav-link" href="#activities">{% trans "Activities" %}</a></li>
-<li><a class="nav-link" href="#blog">{% trans "Blog" %}</a></li>
+<li><a class="nav-link" href="{% url 'blog_list' %}">{% trans "Blog" %}</a></li>
 </ul>
 <section class="nav-end">{% include "partials/language_switcher.html" %}
 <a class="profile-section" href="{% url 'home' %}"><div class="profile-info"><p>{% trans "Hello," %}</p><p class="profile-name">Ales Nesetril</p></div><img src="{% static 'img/profile.png' %}" alt=""></a>
@@ -17,9 +17,9 @@
 <nav class="mobile-navbar"><ul class="mobile-nav-list">
 <li class="link"><a class="mobile-nav-link" href="{% url 'home' %}">{% trans "Home" %}</a></li>
 <li class="link"><a class="mobile-nav-link" href="#hotels">{% trans "Hotels &amp; Restaurant" %}</a></li>
-<li class="link"><a class="mobile-nav-link" href="#destinations">{% trans "Destinations" %}</a></li>
+<li class="link"><a class="mobile-nav-link" href="{% url 'destination_list' %}">{% trans "Destinations" %}</a></li>
 <li class="link"><a class="mobile-nav-link" href="#activities">{% trans "Activities" %}</a></li>
-<li class="link"><a class="mobile-nav-link" href="#blog">{% trans "Blog" %}</a></li>
+<li class="link"><a class="mobile-nav-link" href="{% url 'blog_list' %}">{% trans "Blog" %}</a></li>
 <li class="link">{% include "partials/language_switcher.html" %}</li></ul>
 <button class="dismiss-button" type="button"><img src="{% static 'img/x.svg' %}" alt=""> {% trans "Dismiss" %}</button></nav>
 <div class="container"><section class="hero"><div data-aos="fade-up" class="hero-featured">
@@ -32,15 +32,15 @@
 </div><button type="button"><img src="{% static 'img/search.svg' %}" alt=""></button></div></section></div></header>
 <main class="container">
 <section id="destinations"><h2>{% trans "Popular Destinations" %}</h2><div>
-{% for i in "123456" %}<article><img src="{% static 'img/popular' %}{{ i }}.webp" alt="{% trans 'Popular destination' %} {{ i }}"><h3>{% trans "Destination" %} {{ i }}</h3></article>{% endfor %}
+{% for d in destinations %}<article>{% if d.image %}<a href="{% url 'destination_detail' d.slug %}"><img src="{{ d.image_url }}" alt="{{ d.name }}"></a>{% endif %}<h3><a href="{% url 'destination_detail' d.slug %}">{{ d.name }}</a></h3><p>{{ d.country }}</p></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}
 </div></section>
 <section id="hotels"><h2>{% trans "Hotels &amp; Restaurant" %}</h2><div>
-{% for i in "1234" %}<article><img src="{% static 'img/hotel' %}{{ i }}.webp" alt="{% trans 'Hotel' %} {{ i }}"></article>{% endfor %}
+{% for h in hotels %}<article>{% if h.image %}<a href="{% url 'hotel_detail' h.slug %}"><img src="{{ h.image_url }}" alt="{{ h.name }}"></a>{% endif %}<h3><a href="{% url 'hotel_detail' h.slug %}">{{ h.name }}</a></h3></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}
 </div></section>
 <section id="activities"><h2>{% trans "Activities" %}</h2><div>
-{% for i in "1234" %}<article><img src="{% static 'img/atcivity' %}{{ i }}.webp" alt="{% trans 'Activity' %} {{ i }}"></article>{% endfor %}
+{% for a in activities %}<article>{% if a.image %}<a href="{% url 'activity_detail' a.slug %}"><img src="{{ a.image_url }}" alt="{{ a.title }}"></a>{% endif %}<h3><a href="{% url 'activity_detail' a.slug %}">{{ a.title }}</a></h3></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}
 </div></section>
-<section id="blog"><h2>{% trans "Blog" %}</h2><img src="{% static 'img/blog1.webp' %}" alt="{% trans 'Blog' %}"><img src="{% static 'img/blog2.webp' %}" alt="{% trans 'Blog' %}"></section>
+<section id="blog"><h2>{% trans "Blog" %}</h2>{% for post in blog_posts %}<article>{% if post.image %}<a href="{% url 'blog_detail' post.slug %}"><img src="{{ post.image_url }}" alt="{{ post.title }}"></a>{% endif %}<h3><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h3><p>{{ post.excerpt }}</p></article>{% empty %}<img src="{% static 'img/blog1.webp' %}" alt="{% trans 'Blog' %}"><img src="{% static 'img/blog2.webp' %}" alt="{% trans 'Blog' %}">{% endfor %}</section>
 <section><h2>{% trans "About us" %}</h2><img src="{% static 'img/aboutus.webp' %}" alt="{% trans 'About us' %}"><p>{% trans "Discover the most engaging places with 2rism." %}</p></section>
 </main>
 <footer><p>{% trans "2rism" %} — {% trans "Discover the most engaging places" %}</p></footer>

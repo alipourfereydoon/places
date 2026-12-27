@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% load static i18n %}
+{% block content %}<main class="container">
+{% if obj.image %}<img src="{{ obj.image_url }}" alt="">{% endif %}
+<h1>{% if kind == "blog" or kind == "activity" %}{{ obj.title }}{% else %}{{ obj.name }}{% endif %}</h1>
+{% if obj.description %}<p>{{ obj.description }}</p>{% endif %}
+{% if obj.excerpt %}<p>{{ obj.excerpt }}</p>{% endif %}
+{% if obj.body %}<p>{{ obj.body }}</p>{% endif %}
+{% if kind == "hotel" %}<p>{{ obj.price_per_night }} / {{ obj.rating }}★</p>{% endif %}
+{% if kind == "activity" %}<p>{{ obj.duration_minutes }} min — {{ obj.price }}</p>{% endif %}
+{% if hotels %}<h2>{% trans "Hotels &amp; Restaurant" %}</h2>{% for h in hotels %}<p>{{ h.name }}</p>{% endfor %}{% endif %}
+{% if activities %}<h2>{% trans "Activities" %}</h2>{% for a in activities %}<p>{{ a.title }}</p>{% endfor %}{% endif %}
+</main>{% endblock %}

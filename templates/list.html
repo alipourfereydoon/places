@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load static i18n %}
+{% block content %}<main class="container"><h1>
+{% if kind == "destination" %}{% trans "Popular Destinations" %}{% elif kind == "blog" %}{% trans "Blog" %}{% endif %}</h1>
+{% for obj in items %}<article>{% if obj.image_y %}{% endif %}
+{% if obj.image %}<img src="{{ obj.image_url }}" alt="">{% endif %}
+<h2>{% if kind == "blog" %}{{ obj.title }}{% elif kind == "activity" %}{{ obj.title }}{% else %}{{ obj.name }}{% endif %}</h2>
+<p>{% if kind == "destination" %}{{ obj.country }}{% elif kind == "blog" %}{{ obj.excerpt }}{% endif %}</p>
+{% if kind == "destination" %}<a href="{% url 'destination_detail' obj.slug %}">{% trans "Destination" %}</a>
+{% elif kind == "blog" %}<a href="{% url 'blog_detail' obj.slug %}">{% trans "Blog" %}</a>{% endif %}
+</article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}</main>{% endblock %}

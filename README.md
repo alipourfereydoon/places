@@ -29,3 +29,37 @@ git branch -M main && git remote add origin <repo-url> && git push -u origin mai
 2. صفحه جزئیات و جستجو/فیلتر
 3. احراز هویت و پروفایل
 4. رزرو و API
+
+
+---
+
+## بخش دوم — مدل‌ها و پنل ادمین (Part 2)
+
+مدل‌های جدید در `core/models.py`: `Destination`، `Hotel`، `Activity`، `BlogPost`
+همه با فیلدهای سه‌زبانه (`*_en` / `*_de` / `*_fa`) و property خودکار بر اساس زبان فعال.
+در ادمین: فیلدها گروه‌بندی شده‌اند (English / Deutsch / فارسی).
+
+### اجرا
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo        # دادهٔ نمونه: ۶ مقصد، ۴ هتل، ۴ فعالیت، ۲ وبلاگ
+python manage.py createsuperuser  # ساخت کاربر مدیریت
+python manage.py runserver
+```
+
+- پنل ادمین: http://127.0.0.1:8000/fa/admin/ (یا /en/admin/ ، /de/admin/)
+- صفحهٔ اصلی حالا از دیتابیس پر می‌شود؛ اگر دیتابیس خالی باشد پیام «No items yet» دیده می‌شود.
+- جزئیات: `/<lang>/destinations/<slug>/` ، `/<lang>/hotels/<slug>/` ، `/<lang>/activities/<slug>/` ، `/<lang>/blog/<slug>/`
+
+### کامیت گیت‌هاب (پیشنهادی)
+```
+feat: add Part 2 - database models and Django admin
+
+- Add Destination, Hotel, Activity and BlogPost models
+- Trilingual fields (_en/_de/_fa) with language-aware properties
+- Register all models in Django admin with grouped fieldsets
+- Home page now reads destinations, hotels, activities and blog from DB
+- Add detail/list pages and seed_demo management command
+- Keep EN/DE/FA flag language switcher and Persian RTL layout
+```
