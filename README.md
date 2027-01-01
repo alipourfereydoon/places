@@ -63,3 +63,9 @@ feat: add Part 2 - database models and Django admin
 - Add detail/list pages and seed_demo management command
 - Keep EN/DE/FA flag language switcher and Persian RTL layout
 ```
+
+
+## Part 3
+- Responsive fix: card classes restored; all images constrained (max-width:100%, aspect-ratio, width/height attrs, lazy loading); breakpoints 1024/700/480px in `static/css/responsive.css`.
+- Search/filter: `/<lang>/destinations/?q=&country=&activity=` and `/<lang>/hotels/?q=&destination=&max_price=&min_rating=&stars=`.
+- Auth: `/<lang>/accounts/signup/`, `/<lang>/accounts/login/`, `/<lang>/accounts/logout/` (Django auth, trilingual).

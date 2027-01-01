@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% load static i18n %}
 {% block content %}<main class="container">
-{% if obj.image %}<img src="{{ obj.image_url }}" alt="">{% endif %}
+{% if obj.image %}<img class="detail-img" width="900" height="506" src="{{ obj.image_url }}" alt="">{% endif %}
 <h1>{% if kind == "blog" or kind == "activity" %}{{ obj.title }}{% else %}{{ obj.name }}{% endif %}</h1>
 {% if obj.description %}<p>{{ obj.description }}</p>{% endif %}
 {% if obj.excerpt %}<p>{{ obj.excerpt }}</p>{% endif %}

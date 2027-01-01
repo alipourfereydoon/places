@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}{% block title %}{% trans "Login" %}{% endblock %}
+{% block content %}<main class="container"><div class="auth-box"><h1>{% trans "Login" %}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">{% trans "Login" %}</button></form>
+<p>{% trans "No account yet?" %} <a href="{% url 'signup' %}">{% trans "Sign up" %}</a></p>
+<p><a href="{% url 'home' %}">{% trans "Home" %}</a></p></div></main>{% endblock %}

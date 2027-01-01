@@ -1,0 +1,37 @@
+
+/* Part 3 — Responsive images & layout fixes.
+   Root cause of oversized images: cards had lost their CSS classes,
+   so <img> rendered at natural size. Every image is now constrained. */
+img{max-width:100%;height:auto;display:block}
+.popular-card img,.hotels-card img,.activity-card img,.blog-card img,.card-img{width:100%;object-fit:cover;border-radius:24px}
+.popular-card img{aspect-ratio:4/3}
+.hotels-card img{aspect-ratio:4/5;height:auto}
+.activity-card img{aspect-ratio:4/3;height:auto}
+.blog-card img{aspect-ratio:4/3;height:auto;width:100%}
+.about-us img{width:100%;max-width:560px;aspect-ratio:4/3;object-fit:cover}
+.detail-img{width:100%;max-width:900px;aspect-ratio:16/9;object-fit:cover;border-radius:24px;margin:16px auto}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.card{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden}
+.card-body{padding:12px 16px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:20px 0;padding:16px;background:#f6f4ff;border-radius:12px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.filters input,.filters select{padding:10px;border:1px solid #ddd;border-radius:8px;min-width:140px}
+.btn{display:inline-block;background:#7b61ff;color:#fff;padding:10px 18px;border-radius:10px;border:none;cursor:pointer;text-decoration:none}
+.btn-secondary{background:#eee;color:#222}
+.auth-box{max-width:440px;margin:32px auto;padding:24px;border:1px solid #eee;border-radius:16px}
+.auth-box form p{margin-bottom:12px}
+.auth-box input{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+.search-box input,.search-box select{border:none;background:transparent;font:inherit;max-width:180px;width:100%}
+.messages{max-width:1140px;margin:12px auto;padding:0 16px}
+.messages li{list-style:none;padding:10px;border-radius:8px;background:#e9fbe7;margin-bottom:8px}
+@media (max-width:1024px){.card-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}h1{font-size:36px;line-height:48px}}
+@media (max-width:700px){
+ .search-box,.search-item-container{flex-direction:column;align-items:stretch}
+ .search-item{flex-basis:auto}
+ .blogs-container,.blog-card{flex-direction:column}
+ .about-us{flex-direction:column}
+ .nav-list{display:none}
+ .filters{flex-direction:column;align-items:stretch}
+ .filters input,.filters select{width:100%}
+}
+@media (max-width:480px){.card-grid{grid-template-columns:1fr}h1{font-size:28px;line-height:38px}h2{font-size:24px}}

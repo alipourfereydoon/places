@@ -10,7 +10,9 @@
 <li><a class="nav-link" href="{% url 'blog_list' %}">{% trans "Blog" %}</a></li>
 </ul>
 <section class="nav-end">{% include "partials/language_switcher.html" %}
-<a class="profile-section" href="{% url 'home' %}"><div class="profile-info"><p>{% trans "Hello," %}</p><p class="profile-name">Ales Nesetril</p></div><img src="{% static 'img/profile.png' %}" alt=""></a>
+{% if user.is_authenticated %}<span class="profile-info"><p>{% trans "Hello," %}</p><p class="profile-name">{{ user.username }}</p></span>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="btn">{% trans "Logout" %}</button></form>
+{% else %}<a class="btn" href="{% url 'login' %}">{% trans "Login" %}</a> <a class="btn btn-secondary" href="{% url 'signup' %}">{% trans "Sign up" %}</a>{% endif %}
 <button class="menu-button" type="button"><img src="{% static 'img/menu.svg' %}" alt="{% trans 'Menu' %}"></button>
 </section></nav></div>
 <header><div class="backdrop"></div>
@@ -24,24 +26,23 @@
 <button class="dismiss-button" type="button"><img src="{% static 'img/x.svg' %}" alt=""> {% trans "Dismiss" %}</button></nav>
 <div class="container"><section class="hero"><div data-aos="fade-up" class="hero-featured">
 <h1>{% trans "Discover the most engaging places" %}</h1><button type="button">{% trans "Discover on 3D Globe" %}</button></div>
-<div class="search-box"><div class="search-item-container">
-<div class="search-item"><img src="{% static 'img/location.svg' %}" alt=""><div class="search-item-info"><p class="search-item-title">{% trans "Location" %}</p><p>{% trans "Explore nearby destinations" %}</p></div></div>
-<div class="search-item"><img src="{% static 'img/activity.svg' %}" alt=""><div class="search-item-info"><p class="search-item-title">{% trans "Activity" %}</p><p>{% trans "All Activities" %}</p></div></div>
-<div class="search-item"><img src="{% static 'img/calender.svg' %}" alt=""><div class="search-item-info"><p class="search-item-title">{% trans "When" %}</p><p>{% trans "Choose a Date" %}</p></div></div>
-<div class="search-item"><img src="{% static 'img/guest.svg' %}" alt=""><div class="search-item-info"><p class="search-item-title">{% trans "Guests" %}</p><p>{% trans "1 guest" %}</p></div></div>
-</div><button type="button"><img src="{% static 'img/search.svg' %}" alt=""></button></div></section></div></header>
+<form class="search-box" action="{% url 'destination_list' %}" method="get"><div class="search-item-container">
+<div class="search-item"><img src="{% static 'img/location.svg' %}" alt=""><div class="search-item-info"><p class="search-item-title">{% trans "Location" %}</p><input name="q" type="search" placeholder="{% trans 'Search destinations...' %}"></div></div>
+<div class="search-item"><img src="{% static 'img/activity.svg' %}" alt=""><div class="search-item-info"><p class="search-item-title">{% trans "Activity" %}</p><input name="activity" type="search" placeholder="{% trans 'All Activities' %}"></div></div>
+</div><button type="submit" aria-label="{% trans 'Search' %}"><img src="{% static 'img/search.svg' %}" alt=""></button></form></section></div></header>
 <main class="container">
-<section id="destinations"><h2>{% trans "Popular Destinations" %}</h2><div>
-{% for d in destinations %}<article>{% if d.image %}<a href="{% url 'destination_detail' d.slug %}"><img src="{{ d.image_url }}" alt="{{ d.name }}"></a>{% endif %}<h3><a href="{% url 'destination_detail' d.slug %}">{{ d.name }}</a></h3><p>{{ d.country }}</p></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}
-</div></section>
-<section id="hotels"><h2>{% trans "Hotels &amp; Restaurant" %}</h2><div>
-{% for h in hotels %}<article>{% if h.image %}<a href="{% url 'hotel_detail' h.slug %}"><img src="{{ h.image_url }}" alt="{{ h.name }}"></a>{% endif %}<h3><a href="{% url 'hotel_detail' h.slug %}">{{ h.name }}</a></h3></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}
-</div></section>
-<section id="activities"><h2>{% trans "Activities" %}</h2><div>
-{% for a in activities %}<article>{% if a.image %}<a href="{% url 'activity_detail' a.slug %}"><img src="{{ a.image_url }}" alt="{{ a.title }}"></a>{% endif %}<h3><a href="{% url 'activity_detail' a.slug %}">{{ a.title }}</a></h3></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}
-</div></section>
-<section id="blog"><h2>{% trans "Blog" %}</h2>{% for post in blog_posts %}<article>{% if post.image %}<a href="{% url 'blog_detail' post.slug %}"><img src="{{ post.image_url }}" alt="{{ post.title }}"></a>{% endif %}<h3><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h3><p>{{ post.excerpt }}</p></article>{% empty %}<img src="{% static 'img/blog1.webp' %}" alt="{% trans 'Blog' %}"><img src="{% static 'img/blog2.webp' %}" alt="{% trans 'Blog' %}">{% endfor %}</section>
-<section><h2>{% trans "About us" %}</h2><img src="{% static 'img/aboutus.webp' %}" alt="{% trans 'About us' %}"><p>{% trans "Discover the most engaging places with 2rism." %}</p></section>
-</main>
-<footer><p>{% trans "2rism" %} — {% trans "Discover the most engaging places" %}</p></footer>
+<section class="featured-section" id="destinations"><div class="featured-section-header"><h2>{% trans "Popular Destinations" %}</h2><a class="view-all-link" href="{% url 'destination_list' %}">{% trans "View all" %}</a></div>
+<div class="popular-container">{% for d in destinations %}<article class="popular-card">{% if d.image %}<a href="{% url 'destination_detail' d.slug %}"><img loading="lazy" width="360" height="270" src="{{ d.image_url }}" alt="{{ d.name }}"></a>{% endif %}<h3><a href="{% url 'destination_detail' d.slug %}">{{ d.name }}</a></h3><p class="popular-card-location">{{ d.country }}</p></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}</div></section>
+
+<section class="featured-section" id="hotels"><div class="featured-section-header"><h2>{% trans "Hotels &amp; Restaurant" %}</h2><a class="view-all-link" href="{% url 'hotel_list' %}">{% trans "View all" %}</a></div>
+<div class="hotels-container">{% for h in hotels %}<article class="hotels-card">{% if h.image %}<a href="{% url 'hotel_detail' h.slug %}"><img loading="lazy" width="360" height="450" src="{{ h.image_url }}" alt="{{ h.name }}"></a>{% endif %}<div class="hotels-card-info"><h3><a href="{% url 'hotel_detail' h.slug %}">{{ h.name }}</a></h3><span>{{ h.rating }}★</span></div><p class="hotels-card-location">{{ h.destination.country }}</p></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}</div></section>
+
+<section class="featured-section" id="activities"><div class="featured-section-header"><h2>{% trans "Activities" %}</h2></div>
+<div class="activities-container">{% for a in activities %}<article class="activity-card">{% if a.image %}<a href="{% url 'activity_detail' a.slug %}"><img loading="lazy" width="360" height="270" src="{{ a.image_url }}" alt="{{ a.title }}"></a>{% endif %}<h3><a href="{% url 'activity_detail' a.slug %}">{{ a.title }}</a></h3></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}</div></section>
+
+<section class="featured-section" id="blog"><div class="featured-section-header"><h2>{% trans "Blog" %}</h2><a class="view-all-link" href="{% url 'blog_list' %}">{% trans "View all" %}</a></div>
+<div class="blogs-container">{% for post in blog_posts %}<article class="blog-card">{% if post.image %}<a href="{% url 'blog_detail' post.slug %}"><img loading="lazy" width="480" height="360" src="{{ post.image_url }}" alt="{{ post.title }}"></a>{% endif %}<div class="blog-info"><h3 class="blog-title"><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h3><p>{{ post.excerpt }}</p></div></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}</div></section>
+
+<section class="about-us"><img loading="lazy" width="560" height="420" src="{% static 'img/aboutus.webp' %}" alt="{% trans 'About us' %}"><article><h2>{% trans "About us" %}</h2><p>{% trans "Discover the most engaging places with 2rism." %}</p></article></section>
+</main><footer><p>{% trans "2rism" %} — {% trans "Discover the most engaging places" %}</p></footer>
 {% endblock %}

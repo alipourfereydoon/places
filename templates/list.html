@@ -1,10 +1,25 @@
 {% extends "base.html" %}{% load static i18n %}
-{% block content %}<main class="container"><h1>
-{% if kind == "destination" %}{% trans "Popular Destinations" %}{% elif kind == "blog" %}{% trans "Blog" %}{% endif %}</h1>
-{% for obj in items %}<article>{% if obj.image_y %}{% endif %}
-{% if obj.image %}<img src="{{ obj.image_url }}" alt="">{% endif %}
-<h2>{% if kind == "blog" %}{{ obj.title }}{% elif kind == "activity" %}{{ obj.title }}{% else %}{{ obj.name }}{% endif %}</h2>
-<p>{% if kind == "destination" %}{{ obj.country }}{% elif kind == "blog" %}{{ obj.excerpt }}{% endif %}</p>
-{% if kind == "destination" %}<a href="{% url 'destination_detail' obj.slug %}">{% trans "Destination" %}</a>
-{% elif kind == "blog" %}<a href="{% url 'blog_detail' obj.slug %}">{% trans "Blog" %}</a>{% endif %}
-</article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}</main>{% endblock %}
+{% block content %}<main class="container">
+<h1>{% if kind == "destination" %}{% trans "Popular Destinations" %}{% elif kind == "hotel" %}{% trans "Hotels &amp; Restaurant" %}{% elif kind == "blog" %}{% trans "Blog" %}{% else %}{% trans "Activities" %}{% endif %}</h1>
+<form class="filters" method="get">
+<label>{% trans "Search" %}<input type="search" name="q" value="{{ filters.q }}" placeholder="{% trans 'Name...' %}"></label>
+{% if kind == "destination" %}<label>{% trans "Country" %}<input name="country" value="{{ filters.country }}"></label>{% endif %}
+{% if kind == "hotel" %}<label>{% trans "Destination" %}<select name="destination"><option value="">—</option>{% for d in destinations %}<option value="{{ d.slug }}" {% if filters.destination == d.slug %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></label>
+<label>{% trans "Max price" %}<input type="number" min="0" step="any" name="max_price" value="{{ filters.max_price }}"></label>
+<label>{% trans "Min rating" %}<input type="number" min="0" max="5" step="0.1" name="min_rating" value="{{ filters.min_rating }}"></label>
+<label>{% trans "Stars" %}<select name="stars"><option value="">—</option>{% for s in "12345" %}<option value="{{ s }}" {% if filters.stars == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>{% endif %}
+<button class="btn" type="submit">{% trans "Search" %}</button>
+<a class="btn btn-secondary" href="{% url request.resolver_match.url_name %}">{% trans "Reset" %}</a>
+</form>
+<p>{% trans "Results" %}: {{ items|length }}</p>
+<div class="card-grid">
+{% for obj in items %}<article class="card">
+{% if obj.image %}<img class="card-img" loading="lazy" width="480" height="360" src="{{ obj.image_url }}" alt="{% if kind == 'blog' or kind == 'activity' %}{{ obj.title }}{% else %}{{ obj.name }}{% endif %}">{% endif %}
+<div class="card-body"><h2>{% if kind == "blog" or kind == "activity" %}{{ obj.title }}{% else %}{{ obj.name }}{% endif %}</h2>
+<p>{% if kind == "destination" %}{{ obj.country }}{% elif kind == "blog" %}{{ obj.excerpt }}{% elif kind == "hotel" %}{{ obj.price_per_night }} — {{ obj.rating }}★{% endif %}</p>
+{% if kind == "destination" %}<a class="btn" href="{% url 'destination_detail' obj.slug %}">{% trans "Details" %}</a>
+{% elif kind == "hotel" %}<a class="btn" href="{% url 'hotel_detail' obj.slug %}">{% trans "Details" %}</a>
+{% elif kind == "activity" %}<a class="btn" href="{% url 'activity_detail' obj.slug %}">{% trans "Details" %}</a>
+{% elif kind == "blog" %}<a class="btn" href="{% url 'blog_detail' obj.slug %}">{% trans "Read more" %}</a>{% endif %}
+</div></article>{% empty %}<p>{% trans "No items yet." %}</p>{% endfor %}
+</div></main>{% endblock %}
